@@ -12,20 +12,23 @@ import { Skeleton } from "@/components/ui/skeleton";
 export const dynamic = "force-dynamic";
 
 async function IntensitySection() {
-  const [intensityRes, mixRes, historyRes] = await Promise.all([
+  const [intensityRes, mixRes] = await Promise.all([
     getCurrentIntensity(),
     getCurrentGenerationMix(),
-    getIntensityLast24h(),
+    // getIntensityLast24h(),
   ]);
 
+  console.log("Current intensity:", intensityRes.data[0]);
+  console.log("Current generation mix:", mixRes.data);
+
   const current = intensityRes.data[0];
-  const mix = mixRes.data[0];
+  const mix = mixRes.data;
 
   return (
     <>
       <IntensityCard period={current} />
       <GenerationDonut mix={mix} />
-      <IntensityTrend history={historyRes.data} />
+      {/* <IntensityTrend history={historyRes.data} /> */}
     </>
   );
 }

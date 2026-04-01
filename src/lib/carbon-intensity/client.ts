@@ -31,9 +31,9 @@ export function getCurrentGenerationMix() {
 }
 
 /** Past 24 hours of national intensity data (48 half-hour periods) */
-export function getIntensityLast24h() {
-  return apiFetch<IntensityHistoryResponse>("/intensity/pt24h", 1800);
-}
+// export function getIntensityLast24h() {
+//   return apiFetch<IntensityHistoryResponse>("/intensity/pt24h", 1800);
+// }
 
 /** Past 24 hours of generation mix history (48 half-hour periods) */
 export function getGenerationMixLast24h() {

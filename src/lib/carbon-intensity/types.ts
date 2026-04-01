@@ -46,7 +46,7 @@ export interface GenerationMixPeriod {
 }
 
 export interface GenerationMixResponse {
-  data: GenerationMixPeriod[];
+  data: GenerationMixPeriod;
 }
 
 // 24h history (array of periods)
